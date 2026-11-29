@@ -1,99 +1,167 @@
 # Showboxd
 
-A command-line app for logging, rating, and reviewing TV shows, inspired by
-Letterboxd. You navigate text menus by typing numbers or letters, and shows
-are found through the TVmaze search API.
+A command-line app for logging, rating, and reviewing TV shows, like Letterboxd but for TV and run from the terminal.
 
-## Problem Statement
+## The Problem
 
 People who watch a lot of TV have no quick, lightweight way to keep track of
 what they've watched, what they thought of it, and what they want to watch
-next. Showboxd lets a user search for any show, rate and review shows and
-individual episodes, keep a watchlist, and highlight favorite shows, all from
-the terminal.
+next. Showboxd aims to be that tool: search for any show, rate and review
+shows and individual episodes, keep a watchlist, and highlight favorites, with
+no account, website, or GUI needed. Everything is saved locally.
 
-## Features
+## How It Works
 
-- Menu-based navigation between screens
-- Search for TV shows by title (TVmaze API)
-- Rate and review shows and individual episodes (1-5 plus optional text)
-- View your 10 most recent reviews, newest first
-- Watchlist of shows to watch later
-- Profile page with favorite shows (up to 5) and summary stats
-- Reviews, watchlist, and favorites are saved to `showboxd.json` and reloaded
-  on startup
+![System diagram](docs/system-diagram.svg)
 
-## Requirements
+The app is a loop of text "screens." Each screen prints a menu, reads what the
+user types, and returns the next screen to show. The loop in `Main` runs until a
+screen returns `null` (quit).
 
-- JDK 17 or newer (check with `java -version`)
-- Internet connection (search and episode lists use the TVmaze API)
-- Maven is optional: the included Maven wrapper downloads it for you
+- **Screens** (`HomeScreen`, `SearchScreen`, `ShowDetailScreen`,
+  `EpisodesScreen`, `RecentReviewsScreen`, `WatchlistScreen`, `ProfileScreen`)
+  handle menus and input only.
+- **TvMazeClient** is the only class that talks to the network. It calls the
+  TVmaze API, which also does the search matching and ranking.
+- **Storage** loads and saves the user's reviews, watchlist, and favorites to
+  `showboxd.json` using Gson. It saves after every change, so quitting or
+  crashing never loses work.
+- **SavedShowList** holds the open/remove logic shared by the watchlist and
+  profile screens, since the two behave identically.
+
+## Tech Stack
+
+- **Language:** Java (JDK 17 or newer)
+- **Build tool:** Maven (via the included Maven wrapper)
+- **Libraries:** Gson 2.11.0 (JSON parsing and saving), `java.net.http.HttpClient` (built into the JDK)
+- **External API:** [TVmaze](https://www.tvmaze.com/api) (free, no API key)
+- **Data storage:** a local JSON file, `showboxd.json`, created in the folder you run the app from
 
 ## Setup and Run
 
+**1. Install a JDK (17 or newer).** Check with:
+
+    java -version
+
+If it's missing or older than 17, install one from https://adoptium.net.
+Maven does not need to be installed; the project includes a Maven wrapper.
+
+**2. Clone the repo:**
+
     git clone https://github.com/baconowenbacon/tv-show-rater.git
     cd tv-show-rater
+
+**3. Run it:**
+
     ./mvnw compile exec:java
 
-On Windows, use `mvnw.cmd compile exec:java` instead.
-If you already have Maven installed, `mvn compile exec:java` also works.
+On Windows use `mvnw.cmd compile exec:java`. If you have Maven installed,
+`mvn compile exec:java` also works. The first run downloads Maven and Gson, so
+it takes a minute. You need an internet connection to search.
 
-The first run downloads Gson (the JSON library) automatically. Type the number
-or letter shown next to a menu option and press Enter. Press `q` on the home
-screen to quit. Your data is saved to `showboxd.json` in the folder you ran the
-command from.
+**4. Use it.** Type the number or letter shown next to an option and press
+Enter. `b` goes back, and `q` on the home screen quits.
 
-## How to Use
+### Example session
+
+(Lines starting with `>` are what the user types.)
+
+```
+=== SHOWBOXD ===
+1) Search shows
+2) My recent reviews
+3) My watchlist
+4) My profile
+q) Quit
+> 1
+
+Search title (or 'b' to go back): breaking bad
+1) Breaking Bad (2008)
+2) Breaking Bad: Original Minisodes (2009)
+Pick a show (1-2, or b to go back): 1
+
+=== Breaking Bad ===
+Premiered: 2008-01-20
+Genres: Drama, Crime, Thriller
+TVmaze rating: 9.2
+...
+
+1) Rate/review this show
+2) Browse episodes
+3) Add to watchlist
+4) Add to favorites
+b) Back
+> 1
+Rating (1-5): 5
+Review (optional, press Enter to skip): Incredible finale.
+Saved!
+```
+
+Viewing recent reviews afterward:
+
+```
+=== MY RECENT REVIEWS ===
+
+2026-11-29 21:14:03 | Breaking Bad
+  Rating: 5/5  "Incredible finale."
+```
+
+### Menu reference
 
 | Screen | What you can do |
 |---|---|
 | Home | Search shows, view recent reviews, open watchlist, open profile, quit (`q`) |
-| Search | Enter a title, then pick a result by number (0 to search again) |
+| Search | Enter a title, pick a result by number (`b` to go back) |
 | Show detail | Rate/review, browse episodes, add to watchlist, add to favorites, back (`b`) |
-| Episodes | Choose a season number, then pick an episode to rate |
-| Recent reviews | See your latest reviews, newest first |
-| Watchlist | Open a show by number, or remove one with `r` + number (e.g. `r2`) |
-| Profile | See review and watchlist counts, view favorites, open one by number, remove with `r` + number |
+| Episodes | Choose a season, then an episode to rate (`b` goes back at each prompt) |
+| Recent reviews | Your 10 latest reviews, newest first |
+| Watchlist | Open a show by number, or remove with `r` + number (e.g. `r2`) |
+| Profile | Review and watchlist counts, favorites (up to 5), open or remove one |
 
 ## Project Structure
 
-- `src/main/java/Main.java` - entry point, screens, data model, and API calls
-- `pom.xml` - Maven build file (Gson dependency, exec plugin)
-- `showboxd.json` - created at runtime to store your data (not committed)
+All source is in `src/main/java/org/example/`:
 
-## Design Notes
-
-- Each screen implements a `Screen` interface: it prints a menu, reads input,
-  and returns the next screen. The main loop runs until a screen returns `null`.
-- The search itself is done by the TVmaze API (a "delegate to a library/API"
-  item on the Eisenhower chart). The app sends the query and displays results.
-- Data is stored as JSON using Gson.
+- `Main.java` - entry point and main loop
+- `Screen.java` - interface every screen implements
+- `*Screen.java` - one class per screen
+- `SavedShowList.java` - logic shared by watchlist and profile
+- `TvMazeClient.java` - all TVmaze API calls
+- `Storage.java` - loads and saves `showboxd.json`
+- `UserData.java`, `Review.java`, `WatchItem.java` - data model
+- `Input.java`, `ReviewPrompt.java` - input validation and the shared rating flow
 
 ## Roadmap
 
-**MVP (Do quadrant)**
-- [x] Display a menu
-- [x] Search for TV shows
-- [x] Log and rate shows and episodes
-- [x] See your own recent reviews by date
-- [x] Make a watchlist for future shows
-- [x] Save reviews and lists in a JSON file
+**MVP**
+- [x] Project skeleton and main menu
+- [x] Search for TV shows (TVmaze API)
+- [x] Show detail screen
+- [x] Rate and review shows and individual episodes
+- [x] View recent reviews, sorted by date
+- [x] Watchlist (add, open, remove)
+- [x] Save and load everything in a JSON file
+- [x] Input validation and error handling (bad input, no network, missing file)
 
 **Schedule (V2.0+)**
-- [x] Pick favorite shows to display on profile (built on `feature/favorites`, merged into `main`)
+- [x] Pick favorite shows to display on profile (built on the `feature/favorites` branch, merged into `main`)
 - [ ] See other users' profiles and reviews
 - [ ] Sort other users' reviews by criteria
 
+**Cleanup**
+- [x] Split the code into focused classes, with comments explaining why
+- [x] Fresh-clone test of the setup instructions
+
 **Cut**
-- Searching for actors, per-season ratings, search by something other than
-  title, popular shows, following users, muting users
+- Searching for actors, per-season ratings, search by anything other than title,
+  popular shows, following users, muting users
 
 ## What Changed Between Ideation and Implementation
 
 - Ratings apply to whole shows and individual episodes. Per-season ratings
-  were cut, but you pick a season number to browse its episodes.
-- The app is single-user and local. Profiles for other users are deferred.
-- The profile page shows your own favorites and stats only.
+  were cut, though you pick a season to browse its episodes.
+- The app is single-user and local, so profiles for other users were deferred.
+- The profile shows only your own favorites and stats.
 
 ## Known Limitations
 
@@ -101,6 +169,10 @@ command from.
 - Episodes without a number (specials) display as "N/A"
 - Search and episode lists need an internet connection
 - Only the first 10 search results are shown
+
+## Demo
+
+Video walkthrough: <PASTE YOUR VIDEO LINK HERE>
 
 ## Credits
 
