@@ -82,12 +82,13 @@ public class Main {
     static class HomeScreen implements Screen {
         public Screen show(Scanner in) {
             System.out.println("\n=== SHOWBOXD ===");
-            System.out.println("1) Search shows\n2) My recent reviews\n3) My watchlist\nq) Quit");
+            System.out.println("1) Search shows\n2) My recent reviews\n3) My watchlist\n4) My profile\nq) Quit");
             System.out.print("> ");
             return switch (in.nextLine().trim().toLowerCase()) {
                 case "1" -> new SearchScreen();
                 case "2" -> new RecentReviewsScreen();
                 case "3" -> new WatchlistScreen();
+                case "4" -> new ProfileScreen();
                 case "q" -> null;
                 default -> { System.out.println("Invalid choice."); yield this; }
             };
@@ -141,7 +142,7 @@ public class Main {
             System.out.println("Genres: " + String.join(", ", genres));
             System.out.println("TVmaze rating: " + rating);
             System.out.println(str(show, "summary").replaceAll("<[^>]+>", ""));
-            System.out.println("\n1) Rate/review this show\n2) Browse episodes\n3) Add to watchlist\nb) Back");
+            System.out.println("\n1) Rate/review this show\n2) Browse episodes\n3) Add to watchlist\n4) Add to favorites\nb) Back");
             System.out.print("> ");
             switch (in.nextLine().trim().toLowerCase()) {
                 case "1" -> rateAndSave(in, id, name, null);
@@ -150,6 +151,17 @@ public class Main {
                     if (data.watchlist.stream().anyMatch(w -> w.showId() == id))
                         System.out.println("Already on your watchlist.");
                     else { data.watchlist.add(new WatchItem(id, name)); save(); System.out.println("Added!"); }
+                }
+                case "4" -> {
+                    if (data.favorites.stream().anyMatch(f -> f.showId() == id))
+                        System.out.println("Already a favorite.");
+                    else if (data.favorites.size() >= MAX_FAVORITES)
+                        System.out.println("Favorites are full (" + MAX_FAVORITES + "). Remove one from your profile first.");
+                    else {
+                        data.favorites.add(new WatchItem(id, name));
+                        save();
+                        System.out.println("Added to favorites!");
+                    }
                 }
                 case "b" -> { return new HomeScreen(); }
                 default -> System.out.println("Invalid choice.");
