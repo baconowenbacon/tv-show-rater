@@ -242,6 +242,40 @@ public class Main {
             return this;
         }
     }
+    /** Profile page: summary stats plus the user's favorite shows (up to MAX_FAVORITES). */
+    static class ProfileScreen implements Screen {
+        public Screen show(Scanner in) {
+            System.out.println("\n=== MY PROFILE ===");
+            System.out.println("Reviews logged: " + data.reviews.size());
+            System.out.println("Watchlist size: " + data.watchlist.size());
+            System.out.println("\nFavorite shows (" + data.favorites.size() + "/" + MAX_FAVORITES + "):");
+            if (data.favorites.isEmpty())
+                System.out.println("  None yet. Open a show and choose 'Add to favorites'.");
+            for (int i = 0; i < data.favorites.size(); i++)
+                System.out.println((i + 1) + ") " + data.favorites.get(i).showName());
+
+            System.out.println("\nEnter a number to open a show, 'r' + number to remove (e.g. r2), or b to go back.");
+            System.out.print("> ");
+            String cmd = in.nextLine().trim().toLowerCase();
+            if (cmd.equals("b")) return new HomeScreen();
+            try {
+                if (cmd.startsWith("r")) {
+                    int idx = Integer.parseInt(cmd.substring(1).trim()) - 1;
+                    data.favorites.remove(idx);
+                    save();
+                } else {
+                    int idx = Integer.parseInt(cmd) - 1;
+                    int id = data.favorites.get(idx).showId();
+                    return new ShowDetailScreen(get("https://api.tvmaze.com/shows/" + id).getAsJsonObject());
+                }
+            } catch (NumberFormatException | IndexOutOfBoundsException e) {
+                System.out.println("Invalid choice.");
+            } catch (Exception e) {
+                System.out.println("Could not load that show (check your internet connection).");
+            }
+            return this;
+        }
+    }
 
     public static void main(String[] args) {
         load();
