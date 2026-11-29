@@ -13,9 +13,11 @@ public class Main {
     // ---------- Data ----------
     record Review(int showId, String showName, String episode, int rating, String text, String date) {}
     record WatchItem(int showId, String showName) {}
+    static final int MAX_FAVORITES = 5;   // keeps the profile short and readable
     static class UserData {
         List<Review> reviews = new ArrayList<>();
         List<WatchItem> watchlist = new ArrayList<>();
+        List<WatchItem> favorites = new ArrayList<>();   // shown on the profile screen
     }
 
     static final Gson GSON = new GsonBuilder().setPrettyPrinting().create();
@@ -28,6 +30,7 @@ public class Main {
             if (Files.exists(FILE)) {
                 UserData d = GSON.fromJson(Files.readString(FILE), UserData.class);
                 if (d != null) data = d;
+                if (data.favorites == null) data.favorites = new ArrayList<>();
             }
         } catch (Exception e) {
             System.out.println("Could not load saved data: " + e.getMessage());
@@ -79,12 +82,13 @@ public class Main {
     static class HomeScreen implements Screen {
         public Screen show(Scanner in) {
             System.out.println("\n=== SHOWBOXD ===");
-            System.out.println("1) Search shows\n2) My recent reviews\n3) My watchlist\nq) Quit");
+            System.out.println("1) Search shows\n2) My recent reviews\n3) My watchlist\n4) My profile\nq) Quit");
             System.out.print("> ");
             return switch (in.nextLine().trim().toLowerCase()) {
                 case "1" -> new SearchScreen();
                 case "2" -> new RecentReviewsScreen();
                 case "3" -> new WatchlistScreen();
+                case "4" -> new ProfileScreen();
                 case "q" -> null;
                 default -> { System.out.println("Invalid choice."); yield this; }
             };
@@ -138,7 +142,7 @@ public class Main {
             System.out.println("Genres: " + String.join(", ", genres));
             System.out.println("TVmaze rating: " + rating);
             System.out.println(str(show, "summary").replaceAll("<[^>]+>", ""));
-            System.out.println("\n1) Rate/review this show\n2) Browse episodes\n3) Add to watchlist\nb) Back");
+            System.out.println("\n1) Rate/review this show\n2) Browse episodes\n3) Add to watchlist\n4) Add to favorites\nb) Back");
             System.out.print("> ");
             switch (in.nextLine().trim().toLowerCase()) {
                 case "1" -> rateAndSave(in, id, name, null);
@@ -147,6 +151,17 @@ public class Main {
                     if (data.watchlist.stream().anyMatch(w -> w.showId() == id))
                         System.out.println("Already on your watchlist.");
                     else { data.watchlist.add(new WatchItem(id, name)); save(); System.out.println("Added!"); }
+                }
+                case "4" -> {
+                    if (data.favorites.stream().anyMatch(f -> f.showId() == id))
+                        System.out.println("Already a favorite.");
+                    else if (data.favorites.size() >= MAX_FAVORITES)
+                        System.out.println("Favorites are full (" + MAX_FAVORITES + "). Remove one from your profile first.");
+                    else {
+                        data.favorites.add(new WatchItem(id, name));
+                        save();
+                        System.out.println("Added to favorites!");
+                    }
                 }
                 case "b" -> { return new HomeScreen(); }
                 default -> System.out.println("Invalid choice.");
@@ -199,7 +214,7 @@ public class Main {
                         System.out.println("\n" + r.date().replace('T', ' ') + " | " + r.showName()
                                 + (r.episode() != null ? " - " + r.episode() : ""));
                         System.out.println("  Rating: " + r.rating() + "/5"
-                                + (r.text().isEmpty() ? "" : "  \"" + r.text() + "\""));
+                                + ((r.text() == null || r.text().isEmpty()) ? "" : "  \"" + r.text() + "\""));
                     });
             System.out.print("\nPress Enter to go back...");
             in.nextLine();
@@ -231,8 +246,44 @@ public class Main {
                     int id = data.watchlist.get(idx).showId();
                     return new ShowDetailScreen(get("https://api.tvmaze.com/shows/" + id).getAsJsonObject());
                 }
-            } catch (Exception e) {
+            } catch (NumberFormatException | IndexOutOfBoundsException e) {
                 System.out.println("Invalid choice.");
+            } catch (Exception e) {
+                System.out.println("Could not load that show (check your internet connection).");
+            }
+            return this;
+        }
+    }
+    /** Profile page: summary stats plus the user's favorite shows (up to MAX_FAVORITES). */
+    static class ProfileScreen implements Screen {
+        public Screen show(Scanner in) {
+            System.out.println("\n=== MY PROFILE ===");
+            System.out.println("Reviews logged: " + data.reviews.size());
+            System.out.println("Watchlist size: " + data.watchlist.size());
+            System.out.println("\nFavorite shows (" + data.favorites.size() + "/" + MAX_FAVORITES + "):");
+            if (data.favorites.isEmpty())
+                System.out.println("  None yet. Open a show and choose 'Add to favorites'.");
+            for (int i = 0; i < data.favorites.size(); i++)
+                System.out.println((i + 1) + ") " + data.favorites.get(i).showName());
+
+            System.out.println("\nEnter a number to open a show, 'r' + number to remove (e.g. r2), or b to go back.");
+            System.out.print("> ");
+            String cmd = in.nextLine().trim().toLowerCase();
+            if (cmd.equals("b")) return new HomeScreen();
+            try {
+                if (cmd.startsWith("r")) {
+                    int idx = Integer.parseInt(cmd.substring(1).trim()) - 1;
+                    data.favorites.remove(idx);
+                    save();
+                } else {
+                    int idx = Integer.parseInt(cmd) - 1;
+                    int id = data.favorites.get(idx).showId();
+                    return new ShowDetailScreen(get("https://api.tvmaze.com/shows/" + id).getAsJsonObject());
+                }
+            } catch (NumberFormatException | IndexOutOfBoundsException e) {
+                System.out.println("Invalid choice.");
+            } catch (Exception e) {
+                System.out.println("Could not load that show (check your internet connection).");
             }
             return this;
         }
@@ -242,7 +293,11 @@ public class Main {
         load();
         Scanner in = new Scanner(System.in);
         Screen current = new HomeScreen();
-        while (current != null) current = current.show(in);
+        try {
+            while (current != null) current = current.show(in);
+        } catch (NoSuchElementException e) {
+            System.out.println("\nInput closed.");
+        }
         System.out.println("Goodbye!");
     }
 }
