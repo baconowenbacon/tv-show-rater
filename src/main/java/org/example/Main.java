@@ -199,7 +199,7 @@ public class Main {
                         System.out.println("\n" + r.date().replace('T', ' ') + " | " + r.showName()
                                 + (r.episode() != null ? " - " + r.episode() : ""));
                         System.out.println("  Rating: " + r.rating() + "/5"
-                                + (r.text().isEmpty() ? "" : "  \"" + r.text() + "\""));
+                                + ((r.text() == null || r.text().isEmpty()) ? "" : "  \"" + r.text() + "\""));
                     });
             System.out.print("\nPress Enter to go back...");
             in.nextLine();
@@ -231,8 +231,10 @@ public class Main {
                     int id = data.watchlist.get(idx).showId();
                     return new ShowDetailScreen(get("https://api.tvmaze.com/shows/" + id).getAsJsonObject());
                 }
-            } catch (Exception e) {
+            } catch (NumberFormatException | IndexOutOfBoundsException e) {
                 System.out.println("Invalid choice.");
+            } catch (Exception e) {
+                System.out.println("Could not load that show (check your internet connection).");
             }
             return this;
         }
@@ -242,7 +244,11 @@ public class Main {
         load();
         Scanner in = new Scanner(System.in);
         Screen current = new HomeScreen();
-        while (current != null) current = current.show(in);
+        try {
+            while (current != null) current = current.show(in);
+        } catch (NoSuchElementException e) {
+            System.out.println("\nInput closed.");
+        }
         System.out.println("Goodbye!");
     }
 }
