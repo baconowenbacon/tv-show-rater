@@ -1,0 +1,139 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 660" font-family="Arial, Helvetica, sans-serif" font-size="14" xmlns:c2pa="http://c2pa.org/manifest">
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#333"/>
+    </marker>
+    <marker id="arrowDash" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#777"/>
+    </marker>
+  </defs>
+  <rect width="960" height="660" fill="#ffffff"/>
+
+  <text x="480" y="0" text-anchor="middle"></text>
+
+  <!-- Entry point -->
+  <rect x="340" y="15" width="280" height="56" rx="10" fill="#e8f0fe" stroke="#333" stroke-width="1.5"/>
+  <text x="480" y="38" text-anchor="middle" font-weight="bold">Main</text>
+  <text x="480" y="58" text-anchor="middle" font-size="12">Storage.load(), then loop until a screen returns null</text>
+
+  <line x1="480" y1="71" x2="480" y2="103" stroke="#333" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <!-- Home -->
+  <rect x="380" y="105" width="200" height="50" rx="10" fill="#fff4d6" stroke="#333" stroke-width="1.5"/>
+  <text x="480" y="135" text-anchor="middle" font-weight="bold">HomeScreen</text>
+
+  <!-- Quit -->
+  <line x1="580" y1="130" x2="718" y2="130" stroke="#333" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="650" y="122" text-anchor="middle" font-size="12">q</text>
+  <rect x="720" y="108" width="150" height="44" rx="22" fill="#fde8e8" stroke="#333" stroke-width="1.5"/>
+  <text x="795" y="135" text-anchor="middle">Quit: "Goodbye!"</text>
+
+  <!-- Home to row 2 -->
+  <path d="M480,155 V178 H115 V198" fill="none" stroke="#333" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <path d="M480,155 V178 H335 V198" fill="none" stroke="#333" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <path d="M480,155 V178 H555 V198" fill="none" stroke="#333" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <path d="M480,155 V178 H775 V198" fill="none" stroke="#333" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="125" y="172" font-size="12">1</text>
+  <text x="345" y="172" font-size="12">2</text>
+  <text x="565" y="172" font-size="12">3</text>
+  <text x="785" y="172" font-size="12">4</text>
+
+  <!-- Row 2 screens -->
+  <rect x="30" y="200" width="170" height="56" rx="10" fill="#fff4d6" stroke="#333" stroke-width="1.5"/>
+  <text x="115" y="224" text-anchor="middle" font-weight="bold">SearchScreen</text>
+  <text x="115" y="243" text-anchor="middle" font-size="12">type a title, pick a result</text>
+
+  <rect x="250" y="200" width="170" height="56" rx="10" fill="#fff4d6" stroke="#333" stroke-width="1.5"/>
+  <text x="335" y="224" text-anchor="middle" font-weight="bold">RecentReviewsScreen</text>
+  <text x="335" y="243" text-anchor="middle" font-size="12">10 newest, then back home</text>
+
+  <rect x="470" y="200" width="170" height="56" rx="10" fill="#fff4d6" stroke="#333" stroke-width="1.5"/>
+  <text x="555" y="224" text-anchor="middle" font-weight="bold">WatchlistScreen</text>
+  <text x="555" y="243" text-anchor="middle" font-size="12">open or remove a show</text>
+
+  <rect x="690" y="200" width="170" height="56" rx="10" fill="#fff4d6" stroke="#333" stroke-width="1.5"/>
+  <text x="775" y="224" text-anchor="middle" font-weight="bold">ProfileScreen</text>
+  <text x="775" y="243" text-anchor="middle" font-size="12">stats + favorites</text>
+
+  <!-- Row 3 -->
+  <rect x="30" y="300" width="170" height="56" rx="10" fill="#fff4d6" stroke="#333" stroke-width="1.5"/>
+  <text x="115" y="324" text-anchor="middle" font-weight="bold">ShowDetailScreen</text>
+  <text x="115" y="343" text-anchor="middle" font-size="12">rate, watchlist, favorites</text>
+
+  <rect x="580" y="300" width="170" height="56" rx="10" fill="#e6f4ea" stroke="#333" stroke-width="1.5"/>
+  <text x="665" y="324" text-anchor="middle" font-weight="bold">SavedShowList</text>
+  <text x="665" y="343" text-anchor="middle" font-size="12">shared open/remove logic</text>
+
+  <line x1="115" y1="256" x2="115" y2="298" stroke="#333" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="125" y="282" font-size="12">pick result</text>
+
+  <path d="M555,256 L640,298" fill="none" stroke="#333" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <path d="M775,256 L700,298" fill="none" stroke="#333" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <line x1="580" y1="328" x2="202" y2="328" stroke="#333" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="390" y="320" text-anchor="middle" font-size="12">open a saved show</text>
+
+  <!-- Row 4 -->
+  <rect x="30" y="400" width="170" height="56" rx="10" fill="#fff4d6" stroke="#333" stroke-width="1.5"/>
+  <text x="115" y="424" text-anchor="middle" font-weight="bold">EpisodesScreen</text>
+  <text x="115" y="443" text-anchor="middle" font-size="12">pick season, then episode</text>
+
+  <rect x="300" y="400" width="170" height="56" rx="10" fill="#e6f4ea" stroke="#333" stroke-width="1.5"/>
+  <text x="385" y="424" text-anchor="middle" font-weight="bold">ReviewPrompt</text>
+  <text x="385" y="443" text-anchor="middle" font-size="12">rating 1-5 + optional text</text>
+
+  <line x1="115" y1="356" x2="115" y2="398" stroke="#333" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="125" y="382" font-size="12">browse episodes</text>
+
+  <path d="M200,345 L330,398" fill="none" stroke="#333" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="285" y="362" font-size="12">rate show</text>
+
+  <line x1="200" y1="436" x2="298" y2="436" stroke="#333" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="249" y="428" text-anchor="middle" font-size="12">rate</text>
+  <text x="249" y="452" text-anchor="middle" font-size="12">episode</text>
+
+  <!-- Services row -->
+  <rect x="30" y="520" width="170" height="56" rx="10" fill="#e6f4ea" stroke="#333" stroke-width="1.5"/>
+  <text x="115" y="544" text-anchor="middle" font-weight="bold">TvMazeClient</text>
+  <text x="115" y="563" text-anchor="middle" font-size="12">HTTP + JSON parsing</text>
+
+  <rect x="300" y="520" width="170" height="56" rx="10" fill="#e6f4ea" stroke="#333" stroke-width="1.5"/>
+  <text x="385" y="544" text-anchor="middle" font-weight="bold">Storage</text>
+  <text x="385" y="563" text-anchor="middle" font-size="12">Gson load / save</text>
+
+  <!-- External -->
+  <rect x="30" y="605" width="170" height="44" rx="10" fill="#f3e8fd" stroke="#333" stroke-width="1.5"/>
+  <text x="115" y="632" text-anchor="middle">TVmaze API (external)</text>
+
+  <rect x="300" y="605" width="170" height="44" rx="10" fill="#f3e8fd" stroke="#333" stroke-width="1.5"/>
+  <text x="385" y="632" text-anchor="middle">showboxd.json (local)</text>
+
+  <line x1="115" y1="456" x2="115" y2="518" stroke="#777" stroke-width="1.5" stroke-dasharray="6,4" marker-end="url(#arrowDash)"/>
+  <text x="125" y="496" font-size="12" fill="#555">episode list</text>
+
+  <line x1="385" y1="456" x2="385" y2="518" stroke="#777" stroke-width="1.5" stroke-dasharray="6,4" marker-end="url(#arrowDash)"/>
+  <text x="395" y="496" font-size="12" fill="#555">save</text>
+
+  <path d="M665,356 V548 H472" fill="none" stroke="#777" stroke-width="1.5" stroke-dasharray="6,4" marker-end="url(#arrowDash)"/>
+  <text x="675" y="450" font-size="12" fill="#555">remove + save</text>
+
+  <line x1="115" y1="576" x2="115" y2="603" stroke="#333" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <line x1="385" y1="576" x2="385" y2="603" stroke="#333" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <!-- Legend -->
+  <rect x="540" y="470" width="400" height="180" rx="10" fill="#fafafa" stroke="#bbb"/>
+  <text x="560" y="495" font-weight="bold">Legend</text>
+  <line x1="560" y1="513" x2="600" y2="513" stroke="#333" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="610" y="518" font-size="12">Screen navigation (each screen returns the next one)</text>
+  <line x1="560" y1="535" x2="600" y2="535" stroke="#777" stroke-width="1.5" stroke-dasharray="6,4" marker-end="url(#arrowDash)"/>
+  <text x="610" y="540" font-size="12">Call into a shared class</text>
+  <rect x="560" y="552" width="14" height="12" fill="#fff4d6" stroke="#333"/>
+  <text x="582" y="563" font-size="12">Screen</text>
+  <rect x="640" y="552" width="14" height="12" fill="#e6f4ea" stroke="#333"/>
+  <text x="662" y="563" font-size="12">Shared class</text>
+  <rect x="760" y="552" width="14" height="12" fill="#f3e8fd" stroke="#333"/>
+  <text x="782" y="563" font-size="12">External</text>
+  <text x="560" y="590" font-size="12">Also: SearchScreen and SavedShowList call TvMazeClient;</text>
+  <text x="560" y="608" font-size="12">every add/remove/review calls Storage.save().</text>
+  <text x="560" y="632" font-size="12">Screens never do HTTP or file I/O directly.</text>
+<metadata><c2pa:manifest>AAAWgmp1bWIAAAAeanVtZGMycGEAEQAQgAAAqgA4m3EDYzJwYQAAABZcanVtYgAAAEdqdW1kYzJtYQARABCAAACqADibcQN1cm46YzJwYTpjZTFiMDdjNy02OTI4LTRlOTQtYWJhMS01YmYwNDYwYzE1MWEAAAADl2p1bWIAAAApanVtZGMyYXMAEQAQgAAAqgA4m3EDYzJwYS5hc3NlcnRpb25zAAAAALxqdW1iAAAARGp1bWRjYm9yABEAEIAAAKoAOJtxE2MycGEuaW5ncmVkaWVudC52MwAAAAAYYzJzaFaAKVYWL/Y8TejIIi1jZcIAAABwY2JvcqNpZGM6Zm9ybWF0bWltYWdlL3N2Zyt4bWxqaW5zdGFuY2VJRHgseG1wOmlpZDphYmQ1NjQ1OS1lMjZhLTQ1MGItYWNiZS1mOTg2N2M0MjRlZWVscmVsYXRpb25zaGlwaHBhcmVudE9mAAAB4mp1bWIAAABBanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5hY3Rpb25zLnYyAAAAABhjMnNoYSUnm1+LqFJ8rmCiNlWMXgAAAZljYm9yomdhY3Rpb25zgqJmYWN0aW9ua2MycGEub3BlbmVkanBhcmFtZXRlcnOha2luZ3JlZGllbnRzgaJjdXJseC1zZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmluZ3JlZGllbnQudjNkaGFzaFggMvJHuRKlCQtNCq7HnQqNZk/PMd1X8MN8L8aVk/Bv1AGkZmFjdGlvbngdY29tLmFudGhyb3BpYy5jbGF1ZGUucHJvdmlkZWRqcGFyYW1ldGVyc6F4H2NvbS5hbnRocm9waWMub3JpZ2luLWNvbmZpZGVuY2VndW5rbm93bmtkZXNjcmlwdGlvbnhmQ2xhdWRlIHByb3ZpZGVkIHRoaXMgZmlsZSBhdCB0aGUgcmVxdWVzdCBvZiBhIHVzZXIgYW5kIG1heSBoYXZlIGNyZWF0ZWQgb3IgbW9kaWZpZWQgdGhlIGZpbGUgY29udGVudHMubXNvZnR3YXJlQWdlbnShZG5hbWVmQ2xhdWRlcmFsbEFjdGlvbnNJbmNsdWRlZPUAAADIanVtYgAAAEBqdW1kY2JvcgARABCAAACqADibcRNjMnBhLmhhc2guZGF0YQAAAAAYYzJzaK6Xzvjvpr3bPRg1X/7F2OcAAACAY2JvcqVjYWxnZnNoYTI1NmNwYWRMAAAAAAAAAAAAAAAAZGhhc2hYIIUs7DssnSM9zEoZ2ONHlgqYhR8m0wjc4LY9/bzqd5HiZG5hbWVuanVtYmYgbWFuaWZlc3RqZXhjbHVzaW9uc4GiZXN0YXJ0GSIyZmxlbmd0aBkeBAAAAj5qdW1iAAAAJ2p1bWRjMmNsABEAEIAAAKoAOJtxA2MycGEuY2xhaW0udjIAAAACD2Nib3KlY2FsZ2ZzaGEyNTZpc2lnbmF0dXJleE1zZWxmI2p1bWJmPS9jMnBhL3VybjpjMnBhOmNlMWIwN2M3LTY5MjgtNGU5NC1hYmExLTViZjA0NjBjMTUxYS9jMnBhLnNpZ25hdHVyZWppbnN0YW5jZUlEeCx4bXA6aWlkOjM0YWZhNThhLTczMjUtNGE1Mi1iN2FiLTM3YTY5ZmYwZjQ1YnJjcmVhdGVkX2Fzc2VydGlvbnODomN1cmx4LXNlbGYjanVtYmY9YzJwYS5hc3NlcnRpb25zL2MycGEuaW5ncmVkaWVudC52M2RoYXNoWCAy8ke5EqUJC00KrsedCo1mT88x3Vfww3wvxpWT8G/UAaJjdXJseCpzZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmFjdGlvbnMudjJkaGFzaFggz4KwtNdkfnrFPF43SywoCPZ8CS4OpbFT6r3hCA5mhqmiY3VybHgpc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5oYXNoLmRhdGFkaGFzaFgg4htiXgN01/l6NK1B2TGWEGQoyIJJD4x8fdPs2TIPAup0Y2xhaW1fZ2VuZXJhdG9yX2luZm+jZG5hbWVvQW50aHJvcGljIEZpbGVzZ3ZlcnNpb25lMS4wLjBrc3BlY1ZlcnNpb25lMi40LjAAABA4anVtYgAAAChqdW1kYzJjcwARABCAAACqADibcQNjMnBhLnNpZ25hdHVyZQAAABAIY2JvctKEWQISogEmGCFZAgowggIGMIIBjaADAgECAhRA5aAK7sI50L64g/oGQgU9Z1UTADAKBggqhkjOPQQDAzBJMRcwFQYDVQQKEw5BbnRocm9waWMsIFBCQzEuMCwGA1UEAxMlQW50aHJvcGljIENvbnRlbnQgQ3JlZGVudGlhbHMgUm9vdCBDQTAeFw0yNjA4MDcxODQzNTZaFw0yODA4MDYxOTQzNTZaMEQxFzAVBgNVBAoTDkFudGhyb3BpYywgUEJDMSkwJwYDVQQDEyBBbnRocm9waWMgQ2xhdWRlIENvbnRlbnQgU2lnbmluZzBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABJh6CmvLUBgFFNU0vUKlOVtE6djd17L5SuwX0LemFisBM3dkd/3cyjxFA3Qo5S46fX0/ihY0VZ7mfb9KF703t5OjWDBWMA4GA1UdDwEB/wQEAwIHgDAVBgNVHSUEDjAMBgorBgEEAYPoXgIBMAwGA1UdEwEB/wQCMAAwHwYDVR0jBBgwFoAUzlHiBIFOZFsj+OPEz5o+nMHXXMIwCgYIKoZIzj0EAwMDZwAwZAIwMXMdFJ4BetLLVY7ORuE9noqbbAZOZn/aArXyTwFAZfKrPzxF2vPoJNf1+UCdg1XGAjBwX1zd9WGqYkqmL5SFqw1QySjr1zJfpJM9+1rdDwSPLMOPOjKuiXjoU/pUUeG9RwmhY3BhZFkNngAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPZYQDySUhSkowZIa0JVQUGcqjbuSMtFeSu4ErsIXW9bVIaOEmLVvBIMj1mmxJGN1KrsEr2h6p7qOcDYeIGTVwfl888=</c2pa:manifest></metadata></svg>
