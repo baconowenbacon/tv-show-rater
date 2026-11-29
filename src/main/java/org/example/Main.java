@@ -13,9 +13,11 @@ public class Main {
     // ---------- Data ----------
     record Review(int showId, String showName, String episode, int rating, String text, String date) {}
     record WatchItem(int showId, String showName) {}
+    static final int MAX_FAVORITES = 5;   // keeps the profile short and readable
     static class UserData {
         List<Review> reviews = new ArrayList<>();
         List<WatchItem> watchlist = new ArrayList<>();
+        List<WatchItem> favorites = new ArrayList<>();   // shown on the profile screen
     }
 
     static final Gson GSON = new GsonBuilder().setPrettyPrinting().create();
@@ -28,6 +30,7 @@ public class Main {
             if (Files.exists(FILE)) {
                 UserData d = GSON.fromJson(Files.readString(FILE), UserData.class);
                 if (d != null) data = d;
+                if (data.favorites == null) data.favorites = new ArrayList<>();
             }
         } catch (Exception e) {
             System.out.println("Could not load saved data: " + e.getMessage());
