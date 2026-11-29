@@ -1,13 +1,17 @@
+package org.example;
+import com.google.gson.*;
 import java.io.IOException;
 import java.net.URI;
 import java.net.URLEncoder;
-import java.net.http.*;
+import java.net.http.HttpClient;
+import java.net.http.HttpRequest;
+import java.net.http.HttpResponse;
 import java.nio.charset.StandardCharsets;
-import java.nio.file.*;
+import java.nio.file.Files;
+import java.nio.file.Path;
 import java.time.LocalDateTime;
 import java.time.temporal.ChronoUnit;
 import java.util.*;
-import com.google.gson.*;
 
 public class Main {
     // ---------- Data ----------
@@ -28,8 +32,8 @@ public class Main {
     static void load() {
         try {
             if (Files.exists(FILE)) {
-                UserData d = GSON.fromJson(Files.readString(FILE), UserData.class);
-                if (d != null) data = d;
+                UserData loaded= GSON.fromJson(Files.readString(FILE), UserData.class);
+                if (loaded != null) data = loaded;
                 if (data.favorites == null) data.favorites = new ArrayList<>();
             }
         } catch (Exception e) {
@@ -50,9 +54,9 @@ public class Main {
         return JsonParser.parseString(res.body());
     }
 
-    static String str(JsonObject o, String key) {
-        JsonElement e = o.get(key);
-        return (e == null || e.isJsonNull()) ? "N/A" : e.getAsString();
+    static String str(JsonObject json, String key) {
+        JsonElement value = json.get(key);
+        return (value == null || value.isJsonNull()) ? "N/A" : value.getAsString();
     }
 
     static int readInt(Scanner in, String prompt, int min, int max) {
@@ -98,21 +102,21 @@ public class Main {
     static class SearchScreen implements Screen {
         public Screen show(Scanner in) {
             System.out.print("\nSearch title (or 'b' to go back): ");
-            String q = in.nextLine().trim();
-            if (q.equalsIgnoreCase("b")) return new HomeScreen();
-            if (q.isEmpty()) return this;
+            String query = in.nextLine().trim();
+            if (query.equalsIgnoreCase("b")) return new HomeScreen();
+            if (query.isEmpty()) return this;
             try {
                 JsonArray results = get("https://api.tvmaze.com/search/shows?q="
-                        + URLEncoder.encode(q, StandardCharsets.UTF_8)).getAsJsonArray();
+                        + URLEncoder.encode(query, StandardCharsets.UTF_8)).getAsJsonArray();
                 if (results.isEmpty()) { System.out.println("No results."); return this; }
-                int n = Math.min(results.size(), 10);
-                for (int i = 0; i < n; i++) {
-                    JsonObject s = results.get(i).getAsJsonObject().getAsJsonObject("show");
-                    String year = str(s, "premiered");
-                    System.out.println((i + 1) + ") " + str(s, "name")
+                int resultCount = Math.min(results.size(), 10);
+                for (int i = 0; i < resultCount; i++) {
+                    JsonObject show = results.get(i).getAsJsonObject().getAsJsonObject("show");
+                    String year = str(show, "premiered");
+                    System.out.println((i + 1) + ") " + str(show, "name")
                             + (year.length() >= 4 ? " (" + year.substring(0, 4) + ")" : ""));
                 }
-                int pick = readInt(in, "Pick a show (0 to search again): ", 0, n);
+                int pick = readInt(in, "Pick a show (0 to search again): ", 0, resultCount);
                 if (pick == 0) return this;
                 return new ShowDetailScreen(
                         results.get(pick - 1).getAsJsonObject().getAsJsonObject("show"));
@@ -124,29 +128,28 @@ public class Main {
     }
 
     static class ShowDetailScreen implements Screen {
-        final JsonObject show;
-        ShowDetailScreen(JsonObject show) { this.show = show; }
-
+        final JsonObject showJson;
+        ShowDetailScreen(JsonObject show) { this.showJson = show; }
         public Screen show(Scanner in) {
-            int id = show.get("id").getAsInt();
-            String name = str(show, "name");
+            int id = showJson.get("id").getAsInt();
+            String name = str(showJson, "name");
             String rating = "N/A";
-            if (show.has("rating") && show.get("rating").isJsonObject())
-                rating = str(show.getAsJsonObject("rating"), "average");
+            if (showJson.has("rating") && showJson.get("rating").isJsonObject())
+                rating = str(showJson.getAsJsonObject("rating"), "average");
             List<String> genres = new ArrayList<>();
-            if (show.has("genres") && show.get("genres").isJsonArray())
-                show.getAsJsonArray("genres").forEach(g -> genres.add(g.getAsString()));
+            if (showJson.has("genres") && showJson.get("genres").isJsonArray())
+                showJson.getAsJsonArray("genres").forEach(g -> genres.add(g.getAsString()));
 
             System.out.println("\n=== " + name + " ===");
-            System.out.println("Premiered: " + str(show, "premiered"));
+            System.out.println("Premiered: " + str(showJson, "premiered"));
             System.out.println("Genres: " + String.join(", ", genres));
             System.out.println("TVmaze rating: " + rating);
-            System.out.println(str(show, "summary").replaceAll("<[^>]+>", ""));
+            System.out.println(str(showJson, "summary").replaceAll("<[^>]+>", ""));
             System.out.println("\n1) Rate/review this show\n2) Browse episodes\n3) Add to watchlist\n4) Add to favorites\nb) Back");
             System.out.print("> ");
             switch (in.nextLine().trim().toLowerCase()) {
                 case "1" -> rateAndSave(in, id, name, null);
-                case "2" -> { return new EpisodesScreen(show, this); }
+                case "2" -> { return new EpisodesScreen(showJson, this); }
                 case "3" -> {
                     if (data.watchlist.stream().anyMatch(w -> w.showId() == id))
                         System.out.println("Already on your watchlist.");
@@ -178,22 +181,22 @@ public class Main {
             int id = show.get("id").getAsInt();
             String name = str(show, "name");
             try {
-                JsonArray eps = get("https://api.tvmaze.com/shows/" + id + "/episodes").getAsJsonArray();
+                JsonArray episodes = get("https://api.tvmaze.com/shows/" + id + "/episodes").getAsJsonArray();
                 int maxSeason = 0;
-                for (JsonElement e : eps) maxSeason = Math.max(maxSeason, e.getAsJsonObject().get("season").getAsInt());
+                for (JsonElement e : episodes) maxSeason = Math.max(maxSeason, e.getAsJsonObject().get("season").getAsInt());
                 int season = readInt(in, "\nSeason number (0 to go back): ", 0, maxSeason);
                 if (season == 0) return back;
 
-                List<JsonObject> list = new ArrayList<>();
-                for (JsonElement e : eps) {
-                    JsonObject ep = e.getAsJsonObject();
-                    if (ep.get("season").getAsInt() == season) list.add(ep);
+                List<JsonObject> seasonEpisodes = new ArrayList<>();
+                for (JsonElement e : episodes) {
+                    JsonObject episode = e.getAsJsonObject();
+                    if (episode.get("season").getAsInt() == season) seasonEpisodes.add(episode);
                 }
-                for (int i = 0; i < list.size(); i++)
-                    System.out.println((i + 1) + ") E" + str(list.get(i), "number") + " - " + str(list.get(i), "name"));
-                int pick = readInt(in, "Pick an episode to rate (0 to go back): ", 0, list.size());
+                for (int i = 0; i < seasonEpisodes.size(); i++)
+                    System.out.println((i + 1) + ") E" + str(seasonEpisodes.get(i), "number") + " - " + str(seasonEpisodes.get(i), "name"));
+                int pick = readInt(in, "Pick an episode to rate (0 to go back): ", 0, seasonEpisodes.size());
                 if (pick == 0) return this;
-                JsonObject ep = list.get(pick - 1);
+                JsonObject ep = seasonEpisodes.get(pick - 1);
                 rateAndSave(in, id, name, "S" + season + "E" + str(ep, "number") + " " + str(ep, "name"));
             } catch (Exception e) {
                 System.out.println("Could not load episodes: " + e.getMessage());
