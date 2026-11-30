@@ -172,7 +172,7 @@ All source is in `src/main/java/org/example/`:
 
 ## Demo
 
-Video walkthrough: <PASTE YOUR VIDEO LINK HERE>
+Video walkthrough: https://youtu.be/-sTMSBulRwk
 
 ## Credits
 
